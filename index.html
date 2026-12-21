@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>아크타라 | Arctara Art Studio</title>
+<style>
+  :root {
+    --bg: #0a1628;
+    --bg2: #112240;
+    --accent: #64ffda;
+    --accent2: #4a9eff;
+    --text: #e6f1ff;
+    --muted: #8892b0;
+    --card: rgba(17, 34, 64, 0.7);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  img { max-width: 100%; display: block; }
+
+  /* Header */
+  header {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(10, 22, 40, 0.9);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(100, 255, 218, 0.1);
+  }
+  nav {
+    max-width: 1200px; margin: 0 auto; padding: 1rem 2rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 0.8rem;
+    font-weight: 700; font-size: 1.4rem; letter-spacing: 1px;
+  }
+  .logo img { width: 48px; height: 48px; border-radius: 8px; object-fit: cover; }
+  nav ul { display: flex; list-style: none; gap: 2rem; }
+  nav a { color: var(--text); font-weight: 500; transition: color 0.3s; }
+  nav a:hover { color: var(--accent); }
+
+  /* Hero */
+  .hero {
+    height: 100vh; display: flex; align-items: center; justify-content: center;
+    text-align: center; position: relative;
+    background: linear-gradient(rgba(10,22,40,0.4), rgba(10,22,40,0.7)),
+                url('imagine_images/32cde546-a8fc-411a-afe9-818d022cc0d4.jpg') center/cover no-repeat;
+  }
+  .hero-content { max-width: 800px; padding: 2rem; }
+  .hero h1 {
+    font-size: 4.5rem; margin-bottom: 1rem;
+    background: linear-gradient(135deg, #fff, var(--accent));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 30px rgba(100,255,218,0.3);
+  }
+  .hero p { font-size: 1.4rem; color: var(--muted); margin-bottom: 2rem; }
+  .btn {
+    display: inline-block; padding: 0.9rem 2.2rem; border-radius: 50px;
+    background: var(--accent); color: #0a1628; font-weight: 700;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(100,255,218,0.4); }
+
+  /* Sections */
+  section { padding: 6rem 2rem; max-width: 1200px; margin: 0 auto; }
+  h2 {
+    font-size: 2.5rem; text-align: center; margin-bottom: 3rem;
+    position: relative;
+  }
+  h2::after {
+    content: ''; display: block; width: 80px; height: 3px;
+    background: var(--accent); margin: 1rem auto 0;
+  }
+
+  /* About */
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center;
+  }
+  .about-text p { margin-bottom: 1.2rem; color: var(--muted); font-size: 1.1rem; }
+  .about-img { border-radius: 16px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.4); }
+
+  /* Gallery */
+  .gallery {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .gallery-item {
+    border-radius: 12px; overflow: hidden; position: relative;
+    background: var(--card); transition: transform 0.3s;
+  }
+  .gallery-item:hover { transform: translateY(-8px); }
+  .gallery-item img { width: 100%; height: 280px; object-fit: cover; }
+  .gallery-item figcaption {
+    padding: 1rem; text-align: center; font-weight: 500;
+  }
+
+  /* Services */
+  .services {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+  }
+  .service-card {
+    background: var(--card); padding: 2rem; border-radius: 16px;
+    border: 1px solid rgba(100,255,218,0.1);
+    text-align: center; transition: border-color 0.3s;
+  }
+  .service-card:hover { border-color: var(--accent); }
+  .service-card h3 { margin: 1rem 0; color: var(--accent); }
+  .icon { font-size: 2.5rem; }
+
+  /* Contact */
+  .contact { text-align: center; }
+  .contact-form {
+    max-width: 500px; margin: 2rem auto; display: flex; flex-direction: column; gap: 1rem;
+  }
+  input, textarea {
+    padding: 1rem; border-radius: 8px; border: 1px solid rgba(100,255,218,0.2);
+    background: var(--bg2); color: var(--text); font-size: 1rem;
+  }
+  input:focus, textarea:focus { outline: none; border-color: var(--accent); }
+  footer {
+    text-align: center; padding: 2rem; border-top: 1px solid rgba(100,255,218,0.1);
+    color: var(--muted); font-size: 0.9rem;
+  }
+
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 2.8rem; }
+    .about-grid { grid-template-columns: 1fr; }
+    nav ul { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo">
+      <img src="imagine_images/695e3234-b10c-4ec9-a5cf-3093f6654961.jpg" alt="Arctara Logo">
+      아크타라
+    </div>
+    <ul>
+      <li><a href="#about">소개</a></li>
+      <li><a href="#gallery">작품</a></li>
+      <li><a href="#services">서비스</a></li>
+      <li><a href="#contact">문의</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>아크타라</h1>
+    <p>북극의 서리 속에서 태어난 핸드드로잉 아트<br>고통은 힘으로, 고독은 동료로</p>
+    <a href="#gallery" class="btn">작품 보러가기</a>
+  </div>
+</section>
+
+<section id="about">
+  <h2>아크타라 소개</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>아크타라(Arctara)는 북극의 차가운 서리와 불굴의 의지를 담은 일러스트 스튜디오입니다. 잃어버린 북극곰이 고통을 힘으로, 고독을 동료로 바꾸는 여정처럼, 우리는 손으로 그려낸 하나하나의 작품에 영혼을 불어넣습니다.</p>
+      <p>핸드드로잉의 따뜻함과 디지털의 정교함을 결합하여 캐릭터 디자인, 콘셉트 아트, NFT 아트, 커미션 일러스트를 제공합니다. Taraxa 기반의 독특한 아트 컬렉션으로도 알려져 있습니다.</p>
+      <p>모든 작품은 1/1 핸드메이드로, 복제 없는 오리지널리티를 추구합니다.</p>
+    </div>
+    <div class="about-img">
+      <img src="imagine_images/06a7dadd-421a-4614-a828-9708fdb429c2.jpg" alt="Polar Bear Portrait">
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <h2>작품 갤러리</h2>
+  <div class="gallery">
+    <figure class="gallery-item">
+      <img src="imagine_images/32cde546-a8fc-411a-afe9-818d022cc0d4.jpg" alt="Aurora Cliff">
+      <figcaption>오로라 절벽의 수호자</figcaption>
+    </figure>
+    <figure class="gallery-item">
+      <img src="imagine_images/ad003e44-8d38-415a-abe7-57e5546895ed.jpg" alt="Ninja Bear">
+      <figcaption>닌자 아크타라</figcaption>
+    </figure>
+    <figure class="gallery-item">
+      <img src="imagine_images/8e9de8b0-4c3b-419d-8793-0e60432a6e9b.jpg" alt="Warriors">
+      <figcaption>북극 전사단</figcaption>
+    </figure>
+    <figure class="gallery-item">
+      <img src="imagine_images/3c6babd6-ef2c-4556-bfe5-bc649d82d89a.jpg" alt="Crystal Bear">
+      <figcaption>크리스탈의 수호자</figcaption>
+    </figure>
+    <figure class="gallery-item">
+      <img src="imagine_images/0e290d35-6cbc-4d34-8acd-ac9b8ab122b4.jpg" alt="Leaping Bear">
+      <figcaption>빙원을 가르는 도약</figcaption>
+    </figure>
+    <figure class="gallery-item">
+      <img src="imagine_images/06a7dadd-421a-4614-a828-9708fdb429c2.jpg" alt="Portrait">
+      <figcaption>서리의 시선</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="services">
+  <h2>서비스</h2>
+  <div class="services">
+    <div class="service-card">
+      <div class="icon">🎨</div>
+      <h3>커스텀 일러스트</h3>
+      <p>개인 또는 브랜드를 위한 핸드드로잉 스타일 커미션 작품</p>
+    </div>
+    <div class="service-card">
+      <div class="icon">🐻</div>
+      <h3>캐릭터 디자인</h3>
+      <p>북극곰 테마의 독창적인 캐릭터 IP 및 세계관 구축</p>
+    </div>
+    <div class="service-card">
+      <div class="icon">🔗</div>
+      <h3>NFT & 디지털 아트</h3>
+      <p>1/1 핸드드로잉 NFT 컬렉션 및 블록체인 아트</p>
+    </div>
+    <div class="service-card">
+      <div class="icon">✨</div>
+      <h3>콘셉트 아트</h3>
+      <p>게임, 영화, 브랜드를 위한 아틱 판타지 콘셉트</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <h2>문의하기</h2>
+  <p style="color: var(--muted); margin-bottom: 1rem;">커미션이나 협업 문의는 아래로 연락주세요.</p>
+  <form class="contact-form" onsubmit="event.preventDefault(); alert('문의가 접수되었습니다. 곧 연락드리겠습니다!');">
+    <input type="text" placeholder="이름" required>
+    <input type="email" placeholder="이메일" required>
+    <textarea rows="5" placeholder="메시지" required></textarea>
+    <button type="submit" class="btn">보내기</button>
+  </form>
+  <p style="margin-top: 2rem;">X: <a href="https://x.com/Arctaraxa" target="_blank">@Arctaraxa</a></p>
+</section>
+
+<footer>
+  <p>&copy; 2026 아크타라 (Arctara). All rights reserved. Hand-drawn with frost and fire.</p>
+</footer>
+
+</body>
+</html>
